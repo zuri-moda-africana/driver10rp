@@ -91,4 +91,47 @@ document.querySelectorAll('.copiar').forEach(function(b){
   });
 });
 </script>
+<!-- Contador Driver10: colar antes de </body> no index.html,
+     trocando https://script.google.com/macros/s/AKfycbwzN0jHJ9VArW3ecNwzo1iY4tfzCPkRLzQxWUWQYl7f1mnMqfk0-nd_DBHLzaV726fV/exec pela URL do Apps Script (termina em /exec).
+     Conta clique em "Pegar cupom" e no botão verde do WhatsApp, por loja.
+     O nome da loja sai do título do cartão; o cartão "Driver10"
+     (botão Anunciar) é excluído da contagem das lojas. -->
+<script>
+(function () {
+  var CONTADOR_URL = 'https://script.google.com/macros/s/AKfycbwzN0jHJ9VArW3ecNwzo1iY4tfzCPkRLzQxWUWQYl7f1mnMqfk0-nd_DBHLzaV726fV/exec';
+  if (CONTADOR_URL.indexOf('http') !== 0) return;
+
+  function registrar(loja, tipo) {
+    if (!loja || loja === 'Driver10') return;
+    var url = CONTADOR_URL +
+      '?loja=' + encodeURIComponent(loja) +
+      '&tipo=' + encodeURIComponent(tipo);
+    try {
+      fetch(url, { mode: 'no-cors', keepalive: true });
+    } catch (e) {
+      var img = new Image();
+      img.src = url;
+    }
+  }
+
+  function nomeDaLoja(el) {
+    var cartao = el.closest('section, article, .card, .loja');
+    if (!cartao) return '';
+    var titulo = cartao.querySelector('h2, h3');
+    return titulo ? titulo.textContent.trim() : '';
+  }
+
+  document.addEventListener('click', function (ev) {
+    var pegar = ev.target.closest('a.pegar');
+    if (pegar) {
+      registrar(nomeDaLoja(pegar), 'cupom');
+      return;
+    }
+    var whats = ev.target.closest('a.whats');
+    if (whats) {
+      registrar(nomeDaLoja(whats), 'whatsapp');
+    }
+  }, true);
+})();
+</script>
 </body></html>
