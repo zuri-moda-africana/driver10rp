@@ -115,7 +115,39 @@ document.querySelectorAll('.copiar').forEach(function(b){
   window.__driver10Codigos=codigos;
 })();
 </script>
-<!-- Contador Driver10: colar antes de </body> no index.html,
+<!-- Contador Driver10: colar antes de 
+<script>
+document.addEventListener('click',function(ev){
+  var whats=ev.target.closest('a.whats'); if(!whats) return;
+  var cartao=whats.closest('section,article,.card,.loja');
+  var nome=cartao&&cartao.querySelector('h2,h3')?cartao.querySelector('h2,h3').textContent.trim():'';
+  var cod=window.__driver10Codigos&&window.__driver10Codigos[nome];
+  if(cod && whats.href.indexOf(cod)===-1){
+    ev.preventDefault();
+    window.location.href=whats.href+encodeURIComponent(' Código do meu cupom: '+cod);
+  }
+},true);
+</script>
+
+<script>
+document.addEventListener('click',function(ev){
+  var baixar=ev.target.closest('a.baixar'); if(!baixar) return;
+  var codigos=window.__driver10Codigos||{}; var cod=Object.values(codigos)[Object.values(codigos).length-1];
+  if(!cod) return;
+  ev.preventDefault();
+  var img=document.querySelector('#cupom img');
+  var canvas=document.createElement('canvas'); canvas.width=img.naturalWidth||1080; canvas.height=img.naturalHeight||640;
+  var ctx=canvas.getContext('2d'); ctx.drawImage(img,0,0,canvas.width,canvas.height);
+  ctx.fillStyle='#f5c400'; var w=520,h=84,x=(canvas.width-w)/2,y=canvas.height-h-24;
+  ctx.beginPath(); ctx.roundRect(x,y,w,h,42); ctx.fill();
+  ctx.fillStyle='#102a38'; ctx.font='800 44px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText('Código: '+cod,canvas.width/2,y+h/2);
+  var a=document.createElement('a'); a.href=canvas.toDataURL('image/png'); a.download='cupom-driver10-'+cod+'.png'; document.body.appendChild(a); a.click(); a.remove();
+  // also show coded image on page for press-and-hold save
+  img.src=a.href;
+},true);
+</script>
+</body> no index.html,
      trocando https://script.google.com/macros/s/AKfycbwzN0jHJ9VArW3ecNwzo1iY4tfzCPkRLzQxWUWQYl7f1mnMqfk0-nd_DBHLzaV726fV/exec pela URL do Apps Script (termina em /exec).
      Conta clique em "Pegar cupom" e no botão verde do WhatsApp, por loja.
      O nome da loja sai do título do cartão; o cartão "Driver10"
@@ -159,5 +191,37 @@ document.querySelectorAll('.copiar').forEach(function(b){
     }
   }, true);
 })();
+</script>
+
+<script>
+document.addEventListener('click',function(ev){
+  var whats=ev.target.closest('a.whats'); if(!whats) return;
+  var cartao=whats.closest('section,article,.card,.loja');
+  var nome=cartao&&cartao.querySelector('h2,h3')?cartao.querySelector('h2,h3').textContent.trim():'';
+  var cod=window.__driver10Codigos&&window.__driver10Codigos[nome];
+  if(cod && whats.href.indexOf(cod)===-1){
+    ev.preventDefault();
+    window.location.href=whats.href+encodeURIComponent(' Código do meu cupom: '+cod);
+  }
+},true);
+</script>
+
+<script>
+document.addEventListener('click',function(ev){
+  var baixar=ev.target.closest('a.baixar'); if(!baixar) return;
+  var codigos=window.__driver10Codigos||{}; var cod=Object.values(codigos)[Object.values(codigos).length-1];
+  if(!cod) return;
+  ev.preventDefault();
+  var img=document.querySelector('#cupom img');
+  var canvas=document.createElement('canvas'); canvas.width=img.naturalWidth||1080; canvas.height=img.naturalHeight||640;
+  var ctx=canvas.getContext('2d'); ctx.drawImage(img,0,0,canvas.width,canvas.height);
+  ctx.fillStyle='#f5c400'; var w=520,h=84,x=(canvas.width-w)/2,y=canvas.height-h-24;
+  ctx.beginPath(); ctx.roundRect(x,y,w,h,42); ctx.fill();
+  ctx.fillStyle='#102a38'; ctx.font='800 44px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText('Código: '+cod,canvas.width/2,y+h/2);
+  var a=document.createElement('a'); a.href=canvas.toDataURL('image/png'); a.download='cupom-driver10-'+cod+'.png'; document.body.appendChild(a); a.click(); a.remove();
+  // also show coded image on page for press-and-hold save
+  img.src=a.href;
+},true);
 </script>
 </body></html>
