@@ -147,6 +147,19 @@ document.addEventListener('click',function(ev){
   img.src=a.href;
 },true);
 </script>
+
+<script>
+document.addEventListener('click',function(ev){
+  var whats=ev.target.closest('a.whats'); if(!whats) return;
+  if(whats.href.indexOf('cupom')===-1) return;
+  var cartao=whats.closest('section,article,.card,.loja');
+  var nome=cartao&&cartao.querySelector('h2,h3')?cartao.querySelector('h2,h3').textContent.trim():'';
+  window.__driver10Codigos=window.__driver10Codigos||{};
+  var cod=window.__driver10Codigos[nome];
+  if(!cod){cod='DR10-';var chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';for(var i=0;i<4;i++)cod+=chars[Math.floor(Math.random()*chars.length)];window.__driver10Codigos[nome]=cod;try{fetch('https://script.google.com/macros/s/AKfycbwzN0jHJ9VArW3ecNwzo1iY4tfzCPkRLzQxWUWQYl7f1mnMqfk0-nd_DBHLzaV726fV/exec?loja='+encodeURIComponent(nome)+'&tipo=cupom&codigo='+encodeURIComponent(cod),{mode:'no-cors',keepalive:true});}catch(e){}}
+  if(whats.href.indexOf(cod)===-1){ev.preventDefault();ev.stopImmediatePropagation();window.location.href=whats.href+encodeURIComponent(' Código do meu cupom: '+cod);}
+},true);
+</script>
 </body> no index.html,
      trocando https://script.google.com/macros/s/AKfycbwzN0jHJ9VArW3ecNwzo1iY4tfzCPkRLzQxWUWQYl7f1mnMqfk0-nd_DBHLzaV726fV/exec pela URL do Apps Script (termina em /exec).
      Conta clique em "Pegar cupom" e no botão verde do WhatsApp, por loja.
@@ -222,6 +235,19 @@ document.addEventListener('click',function(ev){
   var a=document.createElement('a'); a.href=canvas.toDataURL('image/png'); a.download='cupom-driver10-'+cod+'.png'; document.body.appendChild(a); a.click(); a.remove();
   // also show coded image on page for press-and-hold save
   img.src=a.href;
+},true);
+</script>
+
+<script>
+document.addEventListener('click',function(ev){
+  var whats=ev.target.closest('a.whats'); if(!whats) return;
+  if(whats.href.indexOf('cupom')===-1) return;
+  var cartao=whats.closest('section,article,.card,.loja');
+  var nome=cartao&&cartao.querySelector('h2,h3')?cartao.querySelector('h2,h3').textContent.trim():'';
+  window.__driver10Codigos=window.__driver10Codigos||{};
+  var cod=window.__driver10Codigos[nome];
+  if(!cod){cod='DR10-';var chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';for(var i=0;i<4;i++)cod+=chars[Math.floor(Math.random()*chars.length)];window.__driver10Codigos[nome]=cod;try{fetch('https://script.google.com/macros/s/AKfycbwzN0jHJ9VArW3ecNwzo1iY4tfzCPkRLzQxWUWQYl7f1mnMqfk0-nd_DBHLzaV726fV/exec?loja='+encodeURIComponent(nome)+'&tipo=cupom&codigo='+encodeURIComponent(cod),{mode:'no-cors',keepalive:true});}catch(e){}}
+  if(whats.href.indexOf(cod)===-1){ev.preventDefault();ev.stopImmediatePropagation();window.location.href=whats.href+encodeURIComponent(' Código do meu cupom: '+cod);}
 },true);
 </script>
 </body></html>
