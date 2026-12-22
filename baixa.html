@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Driver10 - Dar baixa no cupom</title>
+<style>
+  body{font-family:Arial,sans-serif;background:#0b1e3a;color:#fff;text-align:center;padding:40px 20px;margin:0}
+  h1{font-size:28px;margin:0 0 8px}
+  p{font-size:17px;line-height:1.5;color:#dbe7ff}
+  input{font-size:26px;text-align:center;text-transform:uppercase;padding:14px;width:90%;max-width:340px;border-radius:12px;border:0;margin:18px 0;letter-spacing:2px}
+  button{font-size:20px;font-weight:bold;background:#25d366;color:#062b16;border:0;border-radius:12px;padding:16px 28px;width:90%;max-width:340px;cursor:pointer}
+  .aviso{font-size:14px;color:#9fb6dd;margin-top:22px}
+</style>
+</head>
+<body>
+  <h1>🎟️ Driver10</h1>
+  <p>Digite o código do cupom que o cliente mostrou<br>e toque no botão para dar baixa.</p>
+  <input id="codigo" placeholder="DR10-XXXX" autocomplete="off" autocapitalize="characters">
+  <br>
+  <button onclick="baixar()">Dar baixa no cupom</button>
+  <p class="aviso">Depois da baixa, o mesmo código não vale de novo.<br>Se aparecer “já foi usado”, o cupom já foi utilizado.</p>
+<script>
+function baixar(){
+  var c = document.getElementById('codigo').value.trim().toUpperCase();
+  if(!c){ alert('Digite o código do cupom.'); return; }
+  if(c.indexOf('DR10-') !== 0) c = 'DR10-' + c;
+  window.location.href = 'https://script.google.com/macros/s/AKfycbwzN0jHJ9VArW3ecNwzo1iY4tfzCPkRLzQxWUWQYl7f1mnMqfk0-nd_DBHLzaV726fV/exec?acao=baixa&codigo=' + encodeURIComponent(c);
+}
+document.getElementById('codigo').addEventListener('keydown', function(e){ if(e.key === 'Enter') baixar(); });
+</script>
+</body>
+</html>

@@ -91,6 +91,30 @@ document.querySelectorAll('.copiar').forEach(function(b){
   });
 });
 </script>
+
+<script>
+(function(){
+  var codigos={};
+  function gerar(){var c='DR10-';var chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';for(var i=0;i<4;i++)c+=chars[Math.floor(Math.random()*chars.length)];return c;}
+  document.addEventListener('click',function(ev){
+    var pegar=ev.target.closest('a.pegar');
+    if(pegar){
+      var cartao=pegar.closest('section,article,.card,.loja');
+      var nome=cartao&&cartao.querySelector('h2,h3')?cartao.querySelector('h2,h3').textContent.trim():'';
+      if(nome&&!codigos[nome]){
+        codigos[nome]=gerar();
+        var whats=cartao.querySelector('a.whats');
+        if(whats){whats.href=whats.href+encodeURIComponent('\nCódigo do meu cupom: '+codigos[nome]);}
+        var caixa=document.querySelector('#cupom .codigo-cupom');
+        if(!caixa){caixa=document.createElement('p');caixa.className='codigo-cupom';caixa.style.cssText='font-size:26px;font-weight:800;text-align:center;margin:14px 0';var sec=document.querySelector('#cupom');if(sec)sec.appendChild(caixa);}
+        caixa.textContent='Seu código: '+codigos[nome];
+      }
+      pegar.dataset.codigo=codigos[nome]||'';
+    }
+  },true);
+  window.__driver10Codigos=codigos;
+})();
+</script>
 <!-- Contador Driver10: colar antes de </body> no index.html,
      trocando https://script.google.com/macros/s/AKfycbwzN0jHJ9VArW3ecNwzo1iY4tfzCPkRLzQxWUWQYl7f1mnMqfk0-nd_DBHLzaV726fV/exec pela URL do Apps Script (termina em /exec).
      Conta clique em "Pegar cupom" e no botão verde do WhatsApp, por loja.
@@ -103,9 +127,11 @@ document.querySelectorAll('.copiar').forEach(function(b){
 
   function registrar(loja, tipo) {
     if (!loja || loja === 'Driver10') return;
+    var cod = (window.__driver10Codigos && window.__driver10Codigos[loja]) || '';
     var url = CONTADOR_URL +
       '?loja=' + encodeURIComponent(loja) +
-      '&tipo=' + encodeURIComponent(tipo);
+      '&tipo=' + encodeURIComponent(tipo) +
+      '&codigo=' + encodeURIComponent(cod);
     try {
       fetch(url, { mode: 'no-cors', keepalive: true });
     } catch (e) {
