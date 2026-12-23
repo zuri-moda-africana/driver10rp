@@ -305,4 +305,18 @@ document.addEventListener('click',function(ev){
   if(pegar.href.indexOf(cod)===-1){ev.preventDefault();window.location.href=pegar.href+encodeURIComponent('\nCódigo do meu cupom: '+cod);}
 },true);
 </script>
+<script>
+(function(){
+  try{
+    var params=new URLSearchParams(window.location.search);
+    var origem=params.get('origem');
+    if(origem){
+      fetch('https://script.google.com/macros/s/AKfycbwzN0jHJ9VArW3ecNwzo1iY4tfzCPkRLzQxWUWQYl7f1mnMqfk0-nd_DBHLzaV726fV/exec?loja='+encodeURIComponent(origem.toUpperCase())+'&tipo=acesso&codigo=',{mode:'no-cors',keepalive:true});
+      params.delete('origem');
+      var qs=params.toString();
+      history.replaceState(null,'',window.location.pathname+(qs?'?'+qs:'')+window.location.hash);
+    }
+  }catch(e){}
+})();
+</script>
 </body></html>
