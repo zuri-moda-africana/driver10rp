@@ -279,4 +279,25 @@ document.addEventListener('click',function(ev){
   },600);
 },true);
 </script>
+<script>
+document.addEventListener('click',function(ev){
+  var pegar=ev.target.closest('a.pegar'); if(!pegar) return;
+  setTimeout(function(){
+    var loja=window.__driver10UltimaLoja; if(!loja||!loja.whats) return;
+    var codigos=window.__driver10Codigos||{}; var cod=codigos[loja.nome]||'';
+    var href=loja.whats;
+    if(cod && href.indexOf(cod)===-1) href+=encodeURIComponent('\nCódigo do meu cupom: '+cod);
+    var baixar=document.querySelector('a.baixar');
+    var caixa=document.getElementById('usar-cupom-agora');
+    if(!caixa){
+      caixa=document.createElement('div'); caixa.id='usar-cupom-agora';
+      caixa.style.cssText='margin:18px 0;padding:18px;background:#122e3d;border:1px solid #22c55e;border-radius:16px;text-align:center';
+      baixar.parentNode.insertBefore(caixa,baixar.nextSibling);
+    }
+    caixa.innerHTML='<p style="font-size:19px;font-weight:800;margin-bottom:12px">Usar o cupom agora na '+loja.nome+'?</p>'+
+      '<a href="'+href+'" style="display:block;background:#25d366;color:#052e16;text-decoration:none;font-weight:900;font-size:18px;padding:16px;border-radius:14px">💬 Sim, chamar no WhatsApp</a>'+
+      '<p style="color:#cbd5e1;font-size:14px;margin-top:10px">A loja já recebe seu código '+(cod||'')+' na mensagem.</p>';
+  },300);
+},true);
+</script>
 </body></html>
