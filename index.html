@@ -252,4 +252,38 @@ document.addEventListener('click',function(ev){
   if(whats.href.indexOf(cod)===-1){ev.preventDefault();ev.stopImmediatePropagation();window.location.href=whats.href+encodeURIComponent(' Código do meu cupom: '+cod);}
 },true);
 </script>
+<script>
+document.addEventListener('click',function(ev){
+  var baixar=ev.target.closest('a.baixar'); if(!baixar) return;
+  var codigos=window.__driver10Codigos||{}; var vals=Object.values(codigos); var cod=vals[vals.length-1];
+  if(!cod) return;
+  ev.preventDefault(); ev.stopImmediatePropagation();
+  var img=document.querySelector('#cupom img');
+  function baixarImagem(src){
+    var a=document.createElement('a'); a.href=src; a.download='cupom-driver10-'+cod+'.png';
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  try{
+    var canvas=document.createElement('canvas');
+    canvas.width=img.naturalWidth||1080; canvas.height=img.naturalHeight||640;
+    var ctx=canvas.getContext('2d'); ctx.drawImage(img,0,0,canvas.width,canvas.height);
+    var w=Math.min(560,canvas.width-40),h=88,x=(canvas.width-w)/2,y=canvas.height-h-24;
+    ctx.fillStyle='#f5c400';
+    if(ctx.roundRect){ctx.beginPath();ctx.roundRect(x,y,w,h,44);ctx.fill();}
+    else{ctx.fillRect(x,y,w,h);}
+    ctx.fillStyle='#102a38'; ctx.font='800 46px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText('Código: '+cod,canvas.width/2,y+h/2+2);
+    var url=canvas.toDataURL('image/png');
+    img.src=url;
+    if(canvas.toBlob){
+      canvas.toBlob(function(blob){
+        if(blob){var u=URL.createObjectURL(blob); baixarImagem(u); setTimeout(function(){URL.revokeObjectURL(u);},4000);}
+        else baixarImagem(url);
+      },'image/png');
+    } else baixarImagem(url);
+  }catch(e){
+    baixarImagem(img.src);
+  }
+},true);
+</script>
 </body></html>
