@@ -232,8 +232,22 @@ document.addEventListener('click',function(ev){
   ctx.fillText('Código: '+cod,canvas.width/2,y+h/2+2);
   var url=canvas.toDataURL('image/png');
   img.src=url;
-  var a=document.createElement('a'); a.href=url; a.download='cupom-driver10-'+cod+'.png';
-  document.body.appendChild(a); a.click(); a.remove();
+  function baixarDireto(){
+    var a=document.createElement('a'); a.href=url; a.download='cupom-driver10-'+cod+'.png';
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  if(canvas.toBlob && navigator.canShare){
+    canvas.toBlob(function(blob){
+      try{
+        var file=new File([blob],'cupom-driver10-'+cod+'.png',{type:'image/png'});
+        if(navigator.canShare({files:[file]})){
+          navigator.share({files:[file],title:'Cupom Driver10 '+cod}).catch(function(){baixarDireto();});
+          return;
+        }
+      }catch(e){}
+      baixarDireto();
+    },'image/png');
+  } else baixarDireto();
 },true);
 </script>
 </body></html>
