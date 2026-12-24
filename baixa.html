@@ -15,7 +15,7 @@
 </head>
 <body>
   <h1>🎟️ Driver10</h1>
-  <p>Digite o código do cupom que o cliente mostrou<br>e toque no botão para dar baixa.</p>
+  <p>Confira o código do cupom do cliente<br>e toque no botão para dar baixa.</p>
   <input id="codigo" placeholder="DR10-XXXX" autocomplete="off" autocapitalize="characters">
   <br>
   <button onclick="baixar()">Dar baixa no cupom</button>
@@ -27,6 +27,7 @@ function baixar(){
   if(c.indexOf('DR10-') !== 0) c = 'DR10-' + c;
   window.location.href = 'https://script.google.com/macros/s/AKfycbwzN0jHJ9VArW3ecNwzo1iY4tfzCPkRLzQxWUWQYl7f1mnMqfk0-nd_DBHLzaV726fV/exec?acao=baixa&codigo=' + encodeURIComponent(c);
 }
+var pre=new URLSearchParams(window.location.search).get('codigo'); if(pre) document.getElementById('codigo').value=pre.toUpperCase();
 document.getElementById('codigo').addEventListener('keydown', function(e){ if(e.key === 'Enter') baixar(); });
 </script>
 </body>
