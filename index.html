@@ -302,7 +302,21 @@ document.addEventListener('click',function(ev){
   var cod=window.__driver10Codigos[nome];
   if(!cod){cod='DR10-';var chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';for(var i=0;i<4;i++)cod+=chars[Math.floor(Math.random()*chars.length)];window.__driver10Codigos[nome]=cod;
     try{fetch('https://script.google.com/macros/s/AKfycbwzN0jHJ9VArW3ecNwzo1iY4tfzCPkRLzQxWUWQYl7f1mnMqfk0-nd_DBHLzaV726fV/exec?loja='+encodeURIComponent(nome)+'&tipo=cupom&codigo='+encodeURIComponent(cod),{mode:'no-cors',keepalive:true});}catch(e){}}
-  if(pegar.href.indexOf(cod)===-1){ev.preventDefault();window.location.href=pegar.href+encodeURIComponent('\nCódigo do meu cupom: '+cod);}
+  if(pegar.href.indexOf(cod)===-1){ev.preventDefault();window.location.href=pegar.href+encodeURIComponent('\nCódigo do meu cupom: '+cod+'\nLojista, dê baixa aqui: https://driver10rp.com.br/baixa.html?codigo='+cod);}
 },true);
+</script>
+<script>
+(function(){
+  try{
+    var params=new URLSearchParams(window.location.search);
+    var origem=params.get('origem');
+    if(origem){
+      fetch('https://script.google.com/macros/s/AKfycbwzN0jHJ9VArW3ecNwzo1iY4tfzCPkRLzQxWUWQYl7f1mnMqfk0-nd_DBHLzaV726fV/exec?loja='+encodeURIComponent(origem.toUpperCase())+'&tipo=acesso&codigo=',{mode:'no-cors',keepalive:true});
+      params.delete('origem');
+      var qs=params.toString();
+      history.replaceState(null,'',window.location.pathname+(qs?'?'+qs:'')+window.location.hash);
+    }
+  }catch(e){}
+})();
 </script>
 </body></html>
